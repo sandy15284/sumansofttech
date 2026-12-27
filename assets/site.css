@@ -30,6 +30,7 @@ button { font: inherit; }
 .nav-wrap { display: flex; width: min(1320px, calc(100% - 64px)); height: 100%; align-items: center; justify-content: space-between; margin: auto; }
 .brand { display: inline-flex; align-items: center; gap: 12px; }
 .brand-mark { display: grid; width: 42px; height: 44px; flex: 0 0 42px; place-items: center; background: transparent; }
+.brand-mark::before, .brand-mark::after { display: none; content: none; }
 .brand-mark img { width: 36px; height: 42px; object-fit: contain; }
 .brand-name { color: #15233a; font-size: 13px; font-weight: 800; letter-spacing: .08em; line-height: 1.15; }
 .brand-name span { display: block; margin-top: 4px; color: #718097; font-size: 9px; font-weight: 700; letter-spacing: .16em; }
