@@ -44,4 +44,4 @@ This repository does not change Nginx or perform a VPS deployment.
 - `contact.html` — Business enquiry email
 - `privacy.html` and `terms.html` — Corporate website policies
 
-Product links lead to their independently operated websites.
+Product links lead to their independently operated websites. Original, optimized WebP visuals for the hero and product sections live in `assets/images/`.
