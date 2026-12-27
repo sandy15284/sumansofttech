@@ -1,0 +1,76 @@
+
+name: Corporate Website CI
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Corporate Website
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check required website files
+        run: |
+          test -f index.html
+          test -f about.html
+          test -f products.html
+          test -f contact.html
+          test -f privacy.html
+          test -f terms.html
+          test -f robots.txt
+          test -f sitemap.xml
+          test -f assets/site.css
+          test -f assets/site.js
+
+      - name: Validate HTML files
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          import sys
+
+          class Validator(HTMLParser):
+              pass
+
+          files = [
+              "index.html",
+              "about.html",
+              "products.html",
+              "contact.html",
+              "privacy.html",
+              "terms.html"
+          ]
+
+          for filename in files:
+              parser = Validator()
+              try:
+                  parser.feed(Path(filename).read_text(encoding="utf-8"))
+                  parser.close()
+                  print(f"PASS: {filename}")
+              except Exception as error:
+                  print(f"FAIL: {filename}: {error}")
+                  sys.exit(1)
+
+          print("All HTML files passed basic parsing.")
+          PY
+
+      - name: Validation completed
+        run: echo "Corporate website validation successful."
